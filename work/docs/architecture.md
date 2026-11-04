@@ -1,6 +1,6 @@
 # 当前工程架构
 
-状态：2026-09-24 upstream rebase。harness fork `19c1a836a76824be9a2be8773f419d392de01d4b` 基于 upstream `46a7f68b0922371ce7144b668b90e377d8e799f4`，版本 0.1.7-rc.1。外层起点为 `16bb4c30cac7b8a423ed08fec34d65fa80058fd2`。正式三元配对以两仓 `post-upstream-baseline-20260924` annotated tag 为准；验证与限制见[升级报告](../archive/tasks/2026-09-24-upstream-rebase/final-report.md)。
+状态：2026-11-04 upstream rebase。harness fork `217a06a9fd9b336cfaeee9a42401208df0066451` 基于 upstream `8bd073392eef6f54e921a093b95076248eb08cbb`，版本 0.2.2-alpha.3。外层起点为 `6f2f375f9e2b0ee5742df518578efdf737be4f5e`。正式三元配对以两仓 `post-upstream-baseline-20261104` annotated tag 为准；验证与限制见[升级报告](../archive/tasks/2026-11-04-upstream-rebase/final-report.md)。
 
 ## 实现边界
 

@@ -6,7 +6,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 HARNESS_DIR="$ROOT/harness"
 FORK_REPO="${PTO_FORK_REPO:-https://github.com/wangnaiyu/deepseek-harness.git}"
 UPSTREAM_REPO="${PTO_UPSTREAM_REPO:-https://github.com/deepseek-ai/deepseek-harness.git}"
-PINNED_PNPM="11.7.0"
+PINNED_PNPM="11.28.5"
 NPM_REGISTRY="${PTO_NPM_REGISTRY:-}"
 
 say()  { printf '\033[1;36m[setup]\033[0m %s\n' "$*"; }
@@ -16,7 +16,7 @@ say "工作区: $ROOT"
 
 # 源码开发才需要 git；正式 npm 发行包的用户不需要。
 command -v git >/dev/null 2>&1 || fail "未找到 git；源码开发需要 git"
-command -v node >/dev/null 2>&1 || fail "未找到 Node.js；需要 22.19+ 或 24+"
+command -v node >/dev/null 2>&1 || fail "未找到 Node.js；需要 24.9+"
 command -v npm >/dev/null 2>&1 || fail "未找到 npm；请使用官方 Node.js 发行版"
 
 if git -C "$ROOT" rev-parse --git-dir >/dev/null 2>&1; then
@@ -26,15 +26,15 @@ fi
 
 NODE_VER="$(node -p 'process.versions.node')"
 say "node: $NODE_VER"
-node -e "const [major, minor] = process.versions.node.split('.').map(Number); process.exit((major === 22 && minor >= 19) || major >= 24 ? 0 : 1)" \
-  || fail "Node.js $NODE_VER 不受支持；需要 22.19+ 或 24+（Node 23 也不在支持范围）"
+node -e "const [major, minor] = process.versions.node.split('.').map(Number); process.exit((major === 24 && minor >= 9) || major > 24 ? 0 : 1)" \
+  || fail "Node.js $NODE_VER 不受支持；需要 24.9+"
 
 # 不依赖 Corepack 或全局 pnpm。Node 25 已不再随附 Corepack，因此通过 npm
 # 按 repo pin 临时执行 pnpm。已安装且版本一致时直接复用。
 PNPM_CMD=()
 if command -v pnpm >/dev/null 2>&1 && [ "$(pnpm --version)" = "$PINNED_PNPM" ]; then
   PNPM_CMD=(pnpm)
-  say "pnpm: $PINNED_PNPM（已安装）"
+  say "pnpm: ${PINNED_PNPM}（已安装）"
 else
   NPM_EXEC_ARGS=(exec --yes)
   if [ -n "$NPM_REGISTRY" ]; then
@@ -42,7 +42,7 @@ else
     say "npm registry: $NPM_REGISTRY"
   fi
   PNPM_CMD=(npm "${NPM_EXEC_ARGS[@]}" "--package=pnpm@$PINNED_PNPM" -- pnpm)
-  say "pnpm: $PINNED_PNPM（由 npm 临时提供）"
+  say "pnpm: ${PINNED_PNPM}（由 npm 临时提供）"
 fi
 
 clone_harness() {
@@ -50,10 +50,10 @@ clone_harness() {
   for attempt in 1 2 3; do
     say "clone fork（HTTPS，第 $attempt/3 次）→ $HARNESS_DIR"
     if [ "$attempt" -eq 1 ]; then
-      git clone --filter=blob:none --single-branch "$FORK_REPO" "$HARNESS_DIR" && return 0
+      git clone --filter=blob:none --single-branch --branch master "$FORK_REPO" "$HARNESS_DIR" && return 0
     else
       # 部分代理或老网关对 HTTP/2 长连接不稳定，重试时改用 HTTP/1.1。
-      git -c http.version=HTTP/1.1 clone --filter=blob:none --single-branch "$FORK_REPO" "$HARNESS_DIR" && return 0
+      git -c http.version=HTTP/1.1 clone --filter=blob:none --single-branch --branch master "$FORK_REPO" "$HARNESS_DIR" && return 0
     fi
     if [ -e "$HARNESS_DIR" ]; then
       fail "clone 失败后留下了 $HARNESS_DIR；请检查或移走该目录后重试"

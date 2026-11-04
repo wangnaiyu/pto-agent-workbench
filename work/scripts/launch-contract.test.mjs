@@ -47,3 +47,24 @@ test('runtime profile stays rooted in product bundled skills', () => {
   assert.match(patch, /skills\/bundled/u)
   assert.doesNotMatch(patch, /\.agents\/skills|work\/product/u)
 })
+
+test('setup uses an installed pinned pnpm under system Bash without network or builds', t => {
+  const root = mkdtempSync(join(tmpdir(), 'pto-setup-contract-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  copyFileSync(join(repository, 'setup.sh'), join(root, 'setup.sh'))
+  mkdirSync(join(root, 'harness/.git'), { recursive: true })
+  mkdirSync(join(root, 'bin'))
+  const calls = join(root, 'calls.txt')
+  writeFileSync(join(root, 'bin/git'), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+  writeFileSync(join(root, 'bin/pnpm'), `#!/bin/sh
+if [ "$1" = '--version' ]; then printf '11.28.5\\n'; exit 0; fi
+printf '%s\\n' "$*" >> "$PTO_TEST_CALLS"
+`, { mode: 0o755 })
+  const run = spawnSync('/bin/bash', [join(root, 'setup.sh')], {
+    cwd: tmpdir(), encoding: 'utf8', env: { ...process.env,
+      PATH: `${join(root, 'bin')}:${process.env.PATH}`, PTO_TEST_CALLS: calls, LC_ALL: 'C.UTF-8' },
+  })
+  assert.equal(run.status, 0, run.stderr)
+  assert.deepEqual(readFileSync(calls, 'utf8').trim().split('\n'), ['install --frozen-lockfile', 'run build'])
+  assert.match(run.stdout, /11\.28\.5（已安装）/u)
+})

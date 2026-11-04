@@ -1,0 +1,33 @@
+ 1:  65133306d9 <  -:  ---------- feat(client): port PTO brand to the upstream brand-slot mechanism
+ -:  ---------- >  1:  38162de408 feat(client): port PTO brand to the upstream brand-slot mechanism
+ 2:  3726a2fa06 !  2:  27d1691afc feat(client): refine PTO workbench navigation
+ 3:  8aed3bf09e !  3:  10db3ab7f8 feat(client): add run records sidebar information architecture
+ 4:  42b2a56e17 <  -:  ---------- ci: scope darwin parity to the upstream repository
+ 5:  4a9616e78d !  4:  22ea1b2447 feat(session): support project directory aliases
+ 6:  0d1534fe8a !  5:  95cb833f14 feat(client): defer session creation until first prompt
+ 7:  4f38c09c36 !  6:  082e02bed2 ci: make issue checks fork-friendly
+ 8:  fb5d414150 !  7:  9fa64b6a34 ci: skip larger-runner checks in forks
+ 9:  152da6ebc7 !  8:  fcbd29c21c feat: add draft composer capability catalog
+10:  031e377d6a !  9:  cc7e62119e feat(client): add draft composer capability menu
+11:  a833ae734b ! 10:  609b6d2114 feat(skill): add explicit cross-client invocation gesture
+12:  f4468c52b5 ! 11:  9c9c49ce96 feat(composer): validate formal session capabilities
+13:  0689b9327b ! 12:  eff1420acd feat(pto): add trusted experiment workflow
+14:  eed9d48436 ! 13:  6c382c30ec fix(composer): polish draft capability catalog
+15:  69fec84ef5 ! 14:  772db112b5 fix: align PTO fork with rebased harness contracts
+16:  061ace7896 = 15:  1629fa3b0f fix(pto): declare Typert zod runtime dependencies
+17:  a822de652e = 16:  907d40d487 fix: adapt PTO workbench to upstream alpha.2
+18:  2ab367c200 ! 17:  8960fc913d fix(web): preserve workbench behavior on alpha.3
+19:  0e64addac6 = 18:  12e182aed4 fix(ui): preserve slash launcher across caret updates
+20:  c2602ce700 = 19:  7752707dbb fix(ci): align fork packages with alpha.4 policy
+21:  e180ff3764 = 20:  486959f9fb fix(pto): adapt dashboard tests to session snapshots
+22:  1c39deca91 = 21:  e8d0b54a94 fix(ci): align fork packages with alpha.5 policy
+23:  d6f89d184b ! 22:  4d72cd5b29 fix(pto): adapt workbench to upstream rc.1
+24:  46bfbf3f26 ! 23:  d91e102c70 feat(pto): preserve artifact inspection and official skill integration baseline
+25:  d880204cca ! 24:  9cbacf698d fix(pto): adapt fork integrations to upstream 0.1.5-alpha.1
+26:  2e1b606d07 ! 25:  d6899ca3ce fix(pto): preserve analysis launch bindings through admission and retry
+27:  8f0dc3de47 ! 26:  471b3b5709 wip(pto): save P3 composer references pending browser validation
+28:  7a59e308d2 = 27:  0d7d5227a3 wip(pto): save P4 layout pending replay validation
+29:  0d716b8f64 ! 28:  34d2f7c4da fix: adapt PTO fork to upstream 0.1.6 contracts
+30:  9c7704dea8 ! 29:  50bc15dd6d fix: complete PTO format v4 and web compatibility upgrade
+31:  3a82b9c5b7 ! 30:  8f2470b018 fix: reconcile PTO fork with alpha.2 session and fixture contracts
+32:  19c1a836a7 ! 31:  1e04c42f93 fix(pto): reconcile upstream rc.1 and preserve both V4 lineages

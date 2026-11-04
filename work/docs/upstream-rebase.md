@@ -21,10 +21,14 @@
 
 ## 已知版本记录
 
-当前维护基线为 0.1.7-rc.1，固定 upstream 与 fork 完整 SHA 见[架构](architecture.md)，31 项重放及 1 项兼容收尾、两条 V4 lineage→V5 和验证见[2026-09-24 升级报告](../archive/tasks/2026-09-24-upstream-rebase/final-report.md)。正式配对为两仓 `post-upstream-baseline-20260924` annotated tag。旧 master `a11460d434e652fde77d35e7558056a59cb3256f` 保存于 fork 远端 `codex/pre-upstream-master-20260924`；候选 `codex/upstream-rebase-20260924` 与此前所有基线 tags 继续保留。
+当前维护基线为 0.2.2-alpha.3，固定 upstream 与 fork 完整 SHA 见[架构](architecture.md)，32 项旧提交重放为 31 项加兼容收尾、迁移/快照/UI 验证见[2026-11-04 升级报告](../archive/tasks/2026-11-04-upstream-rebase/final-report.md)。正式配对为两仓 `post-upstream-baseline-20261104` annotated tag。旧 master `19c1a836a76824be9a2be8773f419d392de01d4b` 保存于 fork 远端 `codex/pre-upstream-master-20261104`；候选 `codex/upstream-rebase-20261104` 与此前所有基线 tags 继续保留。
+
+0.1.7-rc.1 基线见[2026-09-24 报告](../archive/tasks/2026-09-24-upstream-rebase/final-report.md)及两仓 `post-upstream-baseline-20260924` tag。
 
 上轮 alpha.2 基线见[2026-09-21 报告](../archive/tasks/2026-09-21-upstream-rebase/final-report.md)及两仓 `post-upstream-baseline-20260921` tag；alpha.1 见[2026-09-15 报告](../archive/tasks/2026-09-15-upstream-rebase/final-report.md)。回退源码可使用保存 ref；不得把源码回退理解成真实会话降级或覆盖旧 generation。
 
-本轮已解决 PTO/官方 V4 同号异义：writer 分配 V5，根目录 lineage 必须显式选择，不凭消息形状猜测。外层现有部署采用 `legacyPtoV4: true`；接入官方 V4 根目录需使用默认 false 并分开存储。旧日志不覆盖，当前版本 successor 由所属 fixture 工具生成。正式 profile 写打开才发布 successor；本次未打开真实用户历史。
+0.1.7 轮次已解决 PTO/官方 V4 同号异义，本轮继续保持：writer 分配 V5，根目录 lineage 必须显式选择，不凭消息形状猜测。外层现有部署采用 `legacyPtoV4: true`；接入官方 V4 根目录需使用默认 false 并分开存储。旧日志不覆盖，当前版本 successor 由所属 fixture 工具生成。正式 profile 写打开才发布 successor；本次未打开真实用户历史。
 
 前次 0.1.5 维护见[2026-09-09 报告](../archive/tasks/2026-09-09-upstream-rebase/final-report.md)，rc.1 过程见[2026-09-04 任务](../archive/tasks/2026-09-04-upstream-rebase/final-report.md)，更早迁移见[旧记录](../archive/legacy-notes/README.md)。旧测试数量只对当次任务成立。两仓 `pre-upstream-baseline-20260909`、`post-upstream-baseline-20260910`、`repair-merged-baseline-20260915` 等恢复记录不删除。
+
+0.2.2 升级要求 Node >=24.9、pnpm 11.28.5；Python PTC 验证使用 Python 3.12（系统 Python 3.9 不满足上游要求）。旧 fork 的过时派生快照需作为独立源码整理审阅，不能遮蔽新 upstream 的 V3/V4 输入。保留两种 baseline 及每条迁移边覆盖，当前输出由场景 owner 生成；真实用户会话仍须遵循 immutable predecessor 与显式 lineage。

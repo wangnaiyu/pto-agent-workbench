@@ -1,0 +1,32 @@
+65133306d9eac6d9211768b2e5441fb8bb65294f feat(client): port PTO brand to the upstream brand-slot mechanism
+3726a2fa06f81d499b37bfe463726cb5d26ec833 feat(client): refine PTO workbench navigation
+8aed3bf09e0d8e88c7238e3bdf381f48e9eebd40 feat(client): add run records sidebar information architecture
+42b2a56e172961debb6827efae4785201d3d1fe0 ci: scope darwin parity to the upstream repository
+4a9616e78dced525fdcf18d27d696d0067013cde feat(session): support project directory aliases
+0d1534fe8aec9a3d77cb98f17b8b9dd59543e38f feat(client): defer session creation until first prompt
+4f38c09c3637a0bbebc8fc0522df001925a51b9a ci: make issue checks fork-friendly
+fb5d414150c65a091e75e8beb67c538f752fc83b ci: skip larger-runner checks in forks
+152da6ebc7c582733eadcb1b3d16facd429a3873 feat: add draft composer capability catalog
+031e377d6af724c437236bdd9d4d902074b3884d feat(client): add draft composer capability menu
+a833ae734b3f4889120d9fcb72813a25ae2e1a62 feat(skill): add explicit cross-client invocation gesture
+f4468c52b5a3e5967c76834abd0c0cee907572d9 feat(composer): validate formal session capabilities
+0689b9327b0d0d3ab1311c6627de1e32a5be3b56 feat(pto): add trusted experiment workflow
+eed9d4843670ef9736c0280232e4bc95aa7b17d1 fix(composer): polish draft capability catalog
+69fec84ef5e60ef96c2773a456a3ede39ccb40c6 fix: align PTO fork with rebased harness contracts
+061ace7896afe4435c308535a5101a2f6614a8e0 fix(pto): declare Typert zod runtime dependencies
+a822de652e2ebff6bfb523d4f111b7a7d6dee3da fix: adapt PTO workbench to upstream alpha.2
+2ab367c20012f4cc23fac81719f3e9256f460347 fix(web): preserve workbench behavior on alpha.3
+0e64addac6938192a269c637e86283c2c7831dd2 fix(ui): preserve slash launcher across caret updates
+c2602ce700d859bf3634791fd703ba89a0d0d9b4 fix(ci): align fork packages with alpha.4 policy
+e180ff37649bef7cd7a98c377f56cc5abc8be63a fix(pto): adapt dashboard tests to session snapshots
+1c39deca91b845ebe82dd7d13ba951582bce301a fix(ci): align fork packages with alpha.5 policy
+d6f89d184bed7b544eabeeb7a7bbae8f68d862b7 fix(pto): adapt workbench to upstream rc.1
+46bfbf3f26762ea48d55d94afaa812884970e61d feat(pto): preserve artifact inspection and official skill integration baseline
+d880204cca6d6120f5b279f4a44256d94dec9bf6 fix(pto): adapt fork integrations to upstream 0.1.5-alpha.1
+2e1b606d079b38acdbe0cfd51a966824a4a1e468 fix(pto): preserve analysis launch bindings through admission and retry
+8f0dc3de47c0b3b792d27f6de55f82b90d4aae13 wip(pto): save P3 composer references pending browser validation
+7a59e308d2bc72ba1121627ce45aea9fcc9dc64e wip(pto): save P4 layout pending replay validation
+0d716b8f6467e4a91d5fe3bce02c839a301606af fix: adapt PTO fork to upstream 0.1.6 contracts
+9c7704dea81b540f8e1a9cb27f4e46fd0458973a fix: complete PTO format v4 and web compatibility upgrade
+3a82b9c5b78babdd5c6febcd70252d5927886c21 fix: reconcile PTO fork with alpha.2 session and fixture contracts
+19c1a836a76824be9a2be8773f419d392de01d4b fix(pto): reconcile upstream rc.1 and preserve both V4 lineages

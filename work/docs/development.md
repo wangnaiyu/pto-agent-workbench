@@ -6,12 +6,12 @@
 
 | 依赖 | 要求 | 说明 |
 |---|---|---|
-| Node.js | 22.19+ 或 24+ | Node 23 不受支持 |
+| Node.js | 24.9+ | 与 harness engines 一致 |
 | npm | 随 Node.js 提供 | 用来临时执行 repo pin 的 pnpm |
 | Git | 较新版本 | 仅源码 checkout 需要 |
 | 磁盘 | 建议 10 GB 空闲 | 源码依赖与全量构建产物 |
 
-`setup.sh` 默认使用 HTTPS clone，不需要 SSH key；它不依赖 Corepack 或全局 pnpm，而是由 npm 临时提供 `pnpm@11.7.0`。
+`setup.sh` 默认使用 HTTPS clone fork 的 `master`，不需要 SSH key；它不依赖 Corepack 或全局 pnpm，而是由 npm 临时提供 `pnpm@11.28.5`。
 
 ## 搭建与启动
 

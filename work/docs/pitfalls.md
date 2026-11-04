@@ -66,3 +66,13 @@
 - rescope-vendor 的通用 token 检查会把新 CordisPreparingRow 的 locale key 误判为包名；与同族组件一样登记精确路径，不改产品 locale namespace。
 - 首次引入上游 unknown-cast ratchet 时仅并入有旧 SHA/token 指纹证明的 fork 历史债务；不得把它当作日后增加例外的授权。本次 0 个新指纹，证据见[审计](../archive/tasks/2026-09-24-upstream-rebase/evidence/replay-audit.md)。
 - 历史 transcript 独立 replay 不等于全部父子 corpus 迁移；当前 persistence 仍拒绝不一致 createdAt/目录事实。真实用户日志迁移需另有明确范围与来源，不以 fixture 成功代替。
+
+## 0.2.2-alpha.3 上游适配
+
+- `ctx.sessionProjections.stateOf` 等旧接口不再可用，PTO 消费者使用 `ctx.agentPresets.presetForSession`；preset scope 通过新 lifecycle 挂载。仅注入不完整的 mock 会让插件一直 pending，造成测试假阴性；ToolSkill 还需要 workingDirectory 服务。
+- Client bundle 使用当前 `clientBundle`，插件需要 manifest locale metadata；新增 UI 文案同步八种 locale。generated API/config/slot/tool/capability catalogs 与按节 hash 的中英配对都需更新。
+- 新 composer 用富文本和 Host acceptance 协议。浏览器草稿首发要把 references、quotes、attachments 一起交接，Host 接受前保持原稿。`/skill name` 的渲染由 ui-skill owner 负责。Workspace running 行不占 watermark，但 upstream completion/unread/child 的 watermark 保留。
+- 持久化类型 acknowledgement 以当前 finalized V4 chain 为基础，不能用旧 fork V5 record 覆盖新 upstream schema。原记录保存在 legacy-pto-v5；schema 存储编码变换须验证结构 key/digest 不变。
+- `all_proxy` 若为 SOCKS，会在 CLI help 中产生诊断；本轮 reference gate 用清理该环境变量的进程通过。快照的 Python PTC 要求 CPython >=3.10，本轮使用隔离 3.12.16；未提供 pwsh 的平台按官方场景声明跳过。
+
+细节和实际执行范围见[2026-11-04 验证记录](../archive/tasks/2026-11-04-upstream-rebase/evidence/validation.md)。
