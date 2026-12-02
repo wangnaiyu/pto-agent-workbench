@@ -14,7 +14,7 @@
 
 ## PyPTO 与工具快照
 
-本机镜像公共前缀：`/Users/wny/Documents/2 领域 Area/工作/EASY CANN/样例工程&文件`。以下相对子目录只是本机 locator，不应硬编码进 Host；在其他机器重新配置并核对 commit。
+本机镜像公共前缀：`/Users/wny/Documents/2-领域-Area/工作/EASY-CANN/样例工程&文件`。以下相对子目录只是本机 locator，不应硬编码进 Host；在其他机器重新配置并核对 commit。
 
 | ID / 子目录 | 本地 HEAD | 用途 |
 | --- | --- | --- |
@@ -26,7 +26,7 @@
 | cannbot-skills | d5e0d44…（P0 实机 HEAD） | 含不同来源组，逐项确认来源与适用范围 |
 | PTO-TestData | 数据目录，无版本兼容性承诺 | 开发测试资料，不默认复制进仓库 |
 
-已有算子样例根：`/Users/wny/Documents/2 领域 Area/工作/EASY CANN/样例数据`。优先引用或建立精选小 fixture，不把大数据与个人本机路径装进运行时包。
+已有算子样例根：`/Users/wny/Documents/2-领域-Area/工作/EASY-CANN/样例数据`。优先引用或建立精选小 fixture，不把大数据与个人本机路径装进运行时包。
 
 ## 来源的使用
 

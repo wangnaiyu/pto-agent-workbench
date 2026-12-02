@@ -25,7 +25,7 @@ outputs=[]
 for m in result['modes']:
  p=Path(m['outputRef']);check('real output file '+m['mode'],p.is_file() and 'unique_task_edges: 1221' in p.read_text());outputs.append({'mode':m['mode'],'path':str(p),'bytes':p.stat().st_size,'sha256':hash(p),'summary':p.read_text().split('TASK INDEX')[0].strip()})
 model=[json.loads(x) for x in (r/'model-trace.jsonl').read_text().splitlines()];check('model receives receipt context before actual tool result',any(x.get('analysisContext') and x['mode']=='tool' and receipt['requestId'] in x['analysisContext'] for x in model) and any(x.get('lastTool') for x in model))
-sample=Path('/Users/wny/Documents/2 领域 Area/工作/EASY CANN/样例数据/20260720-pypto3-qwen3-14b-decode-fwd-l2/raw/_jit_decode_fwd_20260720_010517/dfx_outputs/deps.json');check('readonly sample hash unchanged',hash(sample)=='97ee1e49bf14d9c8dfa69ef1464c0d551bc535dfa9615609c68d5526dd383a4b')
+sample=Path('/Users/wny/Documents/2-领域-Area/工作/EASY-CANN/样例数据/20260720-pypto3-qwen3-14b-decode-fwd-l2/raw/_jit_decode_fwd_20260720_010517/dfx_outputs/deps.json');check('readonly sample hash unchanged',hash(sample)=='97ee1e49bf14d9c8dfa69ef1464c0d551bc535dfa9615609c68d5526dd383a4b')
 check('no extra provider patch in launcher',"provider.patch.yml" not in (r/'launch.py').read_text() and 'skill-filesystem' not in (r/'common.patch.yml').read_text())
 selected=[]
 for x in events:
